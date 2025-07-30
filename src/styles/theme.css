@@ -1,0 +1,19 @@
+/* Custom theme overrides for neo-morphism + flat design hybrid */
+:root {
+  --bg: #f7f9fb;
+  --sidebar: #1f2937;
+  --accent: #2563eb;
+  --text: #1e293b;
+  --radius: 1rem;
+  --shadow: 0 4px 24px rgba(31,41,55,0.08);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.card, .panel, .sidebar {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
