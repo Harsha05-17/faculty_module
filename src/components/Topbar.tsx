@@ -6,8 +6,8 @@ import { useState } from "react";
 interface TopbarProps {
   title?: string;
   className?: string;
-  theme: string | null;
-  setTheme: (theme: string) => void;
+  theme?: string | null;
+  setTheme?: (theme: string) => void;
 }
 
 export default function Topbar({
@@ -16,7 +16,18 @@ export default function Topbar({
   theme,
   setTheme,
 }: TopbarProps) {
+  const [localTheme, setLocalTheme] = useState("light");
   const [profileOpen, setProfileOpen] = useState(false);
+  const activeTheme = theme ?? localTheme;
+
+  const changeTheme = (nextTheme: string) => {
+    if (setTheme) {
+      setTheme(nextTheme);
+    } else {
+      setLocalTheme(nextTheme);
+    }
+    document.documentElement.classList.toggle("dark", nextTheme === "dark");
+  };
 
   return (
     <header className={`sticky top-0 bg-white dark:bg-darkbg flex items-center justify-between gap-4 px-4 md:px-6 py-2 md:py-3 shadow rounded-b-xl z-30 ${className}`}>
@@ -57,11 +68,11 @@ export default function Topbar({
         </div>
         <button
           type="button"
-          aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          aria-label={activeTheme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+          onClick={() => changeTheme(activeTheme === "dark" ? "light" : "dark")}
           className="ml-2 rounded-full bg-background dark:bg-darkbg p-2"
         >
-          {theme === "dark" ? <Sun className="text-yellow-400" /> : <Moon className="text-gray-600" />}
+          {activeTheme === "dark" ? <Sun className="text-yellow-400" /> : <Moon className="text-gray-600" />}
         </button>
       </div>
     </header>
