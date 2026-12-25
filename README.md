@@ -26,7 +26,7 @@ The interface is a prototype. Screens and sample metrics must not be interpreted
 
 - Node.js 20 or later
 - npm
-- Python 3.10+ (only if running the Flask example)
+- Python 3.12+ (only if running the Flask example)
 
 ## Run the frontend
 
@@ -52,7 +52,7 @@ Activate the environment, then install Flask:
 **Windows PowerShell**
 ```powershell
 .\.venv\Scripts\Activate.ps1
-pip install Flask
+pip install -r backend/requirements.txt
 python backend/app.py
 ```
 
@@ -68,7 +68,7 @@ The example exposes:
 - `GET /` — returns a simple API message.
 - `GET /api/metrics` — returns static demonstration metrics.
 
-The sample Flask app currently runs with debug mode enabled. Use it only for local development; configure production settings, authentication, validation, and persistence before deployment.
+The Flask example binds to localhost with debug mode disabled. It adds baseline security response headers and marks API responses as non-cacheable. The metrics remain static synthetic values; the API has no authentication or persistence and is not suitable for public deployment.
 
 ## Development commands
 
@@ -77,9 +77,9 @@ The sample Flask app currently runs with debug mode enabled. Use it only for loc
 | `npm run dev` | Start the Next.js development server |
 | `npm run build` | Build the frontend |
 | `npm run start` | Start the production server after building |
-| `npm run lint` | Run the configured Next.js lint command |
+| `npm run lint` | Run the configured Next.js lint command |\n| `cd backend && python -m unittest discover -s . -p "test_*.py"` | Run Flask API smoke tests |
 
-GitHub Actions runs `npm ci` and the Next.js production build on pushes and pull requests targeting `master`.
+GitHub Actions runs the Next.js production build and Flask API smoke tests. CodeQL scans the JavaScript/TypeScript frontend and Python backend on pushes, pull requests, and a weekly schedule.
 
 ## Security and data
 
