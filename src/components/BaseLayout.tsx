@@ -5,11 +5,13 @@ import Topbar from "./Topbar";
 import Sidebar from "./Sidebar";
 
 export default function BaseLayout({ children }: { children: React.ReactNode }) {
+  const [theme, setTheme] = useState("light");
+
   return (
-    <div className="min-h-screen flex bg-background dark:bg-darkbg">
+    <div className={`min-h-screen flex bg-background dark:bg-darkbg ${theme === "dark" ? "dark" : ""}`}>
       {/* Sidebar */}
       <aside className="w-64 bg-white dark:bg-gray-900 border-r flex flex-col p-4 gap-2">
-        <Sidebar />
+        <Sidebar theme={theme} setTheme={setTheme} />
       </aside>
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col">
