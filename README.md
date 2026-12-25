@@ -2,9 +2,11 @@
 
 A dashboard-style web application prototype for exploring faculty lifecycle management workflows, from recruitment and onboarding through academic assignments, research activities, and exit processes.
 
-## Current status
+## Project status and boundaries
 
 This repository contains a Next.js frontend and a minimal Flask API example. The API currently returns a health-style message and static sample dashboard metrics; it is not connected to a production database or an authenticated faculty-management system.
+
+The interface is a prototype. Screens and sample metrics must not be interpreted as live institutional records.
 
 ## Technology
 
@@ -20,8 +22,6 @@ This repository contains a Next.js frontend and a minimal Flask API example. The
 3. Research and development
 4. Exit and retirement
 
-The UI is a prototype. Screens and sample metrics should not be interpreted as live institutional records.
-
 ## Prerequisites
 
 - Node.js 20 or later
@@ -33,7 +33,7 @@ The UI is a prototype. Screens and sample metrics should not be interpreted as l
 ```bash
 git clone https://github.com/Harsha05-17/faculty_module.git
 cd faculty_module
-npm install
+npm ci
 npm run dev
 ```
 
@@ -64,6 +64,7 @@ python backend/app.py
 ```
 
 The example exposes:
+
 - `GET /` — returns a simple API message.
 - `GET /api/metrics` — returns static demonstration metrics.
 
@@ -76,14 +77,17 @@ The sample Flask app currently runs with debug mode enabled. Use it only for loc
 | `npm run dev` | Start the Next.js development server |
 | `npm run build` | Build the frontend |
 | `npm run start` | Start the production server after building |
-| `npm run lint` | Run the configured lint command |
+| `npm run lint` | Run the configured Next.js lint command |
+
+GitHub Actions runs `npm ci` and the Next.js production build on pushes and pull requests targeting `master`.
 
 ## Security and data
 
 - Never commit real faculty records, credentials, database files, or environment secrets.
 - Use synthetic data for screenshots and demonstrations.
 - Do not expose this prototype to real users without authentication, authorization, input validation, logging, and privacy review.
+- Review any third-party assets and dependencies before redistribution.
 
-## License
+## License status
 
-No separate open-source license has been selected for this repository. All rights remain with the applicable project authors; reuse is not automatically permitted.
+The package manifest currently declares `ISC`, but this repository does not contain a `LICENSE` file. Treat the repository's reuse terms as unresolved until the project authors confirm the intended licence and add the corresponding licence text. Do not assume that the package metadata alone grants permission to reuse all source files or assets.
