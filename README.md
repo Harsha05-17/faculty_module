@@ -1,71 +1,89 @@
 # Faculty Management Module
 
-A dashboard-style web application for managing the complete lifecycle of faculty members—from recruitment to exit.
+A dashboard-style web application prototype for exploring faculty lifecycle management workflows, from recruitment and onboarding through academic assignments, research activities, and exit processes.
 
-## Tech Stack
-- **Frontend:** Next.js (TypeScript, Tailwind CSS)
-- **Backend:** Flask (to be added)
+## Current status
 
-## Features
-- Minimalist, responsive UI
-- Sidebar navigation for module phases
-- Dashboard cards for metrics
-- Clean tables for listings
-- Modern UI components
-- Mock AI icons/components
+This repository contains a Next.js frontend and a minimal Flask API example. The API currently returns a health-style message and static sample dashboard metrics; it is not connected to a production database or an authenticated faculty-management system.
 
-## Modules
-1. Recruitment & Onboarding
-2. Academic Assignment & Tasks
-3. Research & Development
-4. Exit/Retirement
+## Technology
 
-## Getting Started
-### Frontend
+- **Frontend:** Next.js 15, React 19, TypeScript
+- **Styling/UI:** Tailwind CSS and Radix-based components
+- **Charts and interaction:** Recharts, Framer Motion
+- **Backend example:** Flask
+
+## Modules represented
+
+1. Recruitment and onboarding
+2. Academic assignments and tasks
+3. Research and development
+4. Exit and retirement
+
+The UI is a prototype. Screens and sample metrics should not be interpreted as live institutional records.
+
+## Prerequisites
+
+- Node.js 20 or later
+- npm
+- Python 3.10+ (only if running the Flask example)
+
+## Run the frontend
+
 ```bash
+git clone https://github.com/Harsha05-17/faculty_module.git
+cd faculty_module
+npm install
 npm run dev
 ```
 
-### Backend
-(Setup Flask backend in a subfolder, instructions will be added)
+Open the local URL printed by Next.js (normally `http://localhost:3000`).
 
----
+## Run the Flask example
 
-For more details, see `.github/copilot-instructions.md`.
-
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
-## Getting Started
-
-First, run the development server:
+From the repository root:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+python -m venv .venv
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Activate the environment, then install Flask:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Windows PowerShell**
+```powershell
+.\.venv\Scripts\Activate.ps1
+pip install Flask
+python backend/app.py
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**macOS / Linux**
+```bash
+source .venv/bin/activate
+pip install Flask
+python backend/app.py
+```
 
-## Learn More
+The example exposes:
+- `GET /` — returns a simple API message.
+- `GET /api/metrics` — returns static demonstration metrics.
 
-To learn more about Next.js, take a look at the following resources:
+The sample Flask app currently runs with debug mode enabled. Use it only for local development; configure production settings, authentication, validation, and persistence before deployment.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Development commands
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Build the frontend |
+| `npm run start` | Start the production server after building |
+| `npm run lint` | Run the configured lint command |
 
-## Deploy on Vercel
+## Security and data
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Never commit real faculty records, credentials, database files, or environment secrets.
+- Use synthetic data for screenshots and demonstrations.
+- Do not expose this prototype to real users without authentication, authorization, input validation, logging, and privacy review.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+No separate open-source license has been selected for this repository. All rights remain with the applicable project authors; reuse is not automatically permitted.
