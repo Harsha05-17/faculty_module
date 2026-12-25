@@ -77,7 +77,8 @@ The Flask example binds to localhost with debug mode disabled. It adds baseline 
 | `npm run dev` | Start the Next.js development server |
 | `npm run build` | Build the frontend |
 | `npm run start` | Start the production server after building |
-| `npm run lint` | Run the configured Next.js lint command |\n| `cd backend && python -m unittest discover -s . -p "test_*.py"` | Run Flask API smoke tests |
+| `npm run lint` | Run the configured Next.js lint command |
+| `cd backend && python -m unittest discover -s . -p "test_*.py"` | Run Flask API smoke tests |
 
 GitHub Actions runs the Next.js production build and Flask API smoke tests. CodeQL scans the JavaScript/TypeScript frontend and Python backend on pushes, pull requests, and a weekly schedule.
 
